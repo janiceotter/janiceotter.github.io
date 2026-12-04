@@ -94,6 +94,13 @@
   .print-btn { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font: inherit; color: var(--ink); cursor: pointer; }
   .print-btn:hover { border-color: var(--accent); color: var(--accent); }
 
+  .fold.collapsed > :nth-child(n+2), .fold.collapsed[data-show="0"] > * { display: none; }
+  .more-btn { background: none; border: 0; padding: 2px 0; margin: 2px 0 6px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .more-btn:hover { text-decoration: underline; }
+  .more-btn .arrow { display: inline-block; transition: transform .2s; margin-left: 4px; }
+  .more-btn[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  ul.fold:not(.skills) + .more-btn { margin-left: 20px; }
+
   @media (max-width: 720px) {
     .page { margin: 0; border-radius: 0; border: 0; padding: 32px 22px; }
     h1 { font-size: 34px; }
@@ -104,7 +111,8 @@
   @media print {
     body { background: #fff; font-size: 11pt; }
     .page { margin: 0; border: 0; padding: 0; max-width: none; }
-    .print-btn, .badge { display: none; }
+    .print-btn, .badge, .more-btn { display: none !important; }
+    .fold.collapsed > * { display: revert !important; }
     h2 { margin-top: 20px; }
     a { color: var(--ink); text-decoration: none; }
     .win, blockquote, li { break-inside: avoid; }
@@ -140,7 +148,7 @@
 
   <section>
     <h2>Core Skills</h2>
-    <ul class="skills">
+    <ul class="skills fold">
       <li><b>Customer success and product partnership:</b> voice of the customer, feedback-to-roadmap prioritization, onboarding and activation (live video training on Zoom, Google Meet and Microsoft Teams), churn and cancellation analysis, expansion and reactivation, support taxonomy, managed services</li>
       <li><b>Leadership and people management:</b> coaching and mentoring, team training and onboarding, playbooks and QA, cross-team project leadership, stakeholder communication</li>
       <li><b>AI workflow automation:</b> Connecting Customer Success software tools with AI to speed up weekly reporting and identify user expansion and churn signals. Using Claude, Intercom (Fin) and Slack in automated reporting, competitor tracking, content and documentation drafts and support workflows. Building MCP servers that connect customers' data to AI assistants.</li>
@@ -162,14 +170,16 @@
       <li><span>POP! (Sales Pop)</span><span class="when">Apr 2023 – Dec 2026</span></li>
       <li><span>Fomo</span><span class="when">Mar 2023 – Dec 2026</span></li>
     </ul>
+    <div class="fold" data-show="0" data-label="earlier roles">
     <div class="job"><div><b>Customer Success Specialist</b> · Plug In SEO</div><div class="when">Jun 2022 – Mar 2023</div></div>
     <div class="job"><div><b>Shopify, SEO &amp; Content Consulting</b> · Raft Content Strategy</div><div class="when">Dec 2019 – Jun 2022</div></div>
     <div class="job"><div><b>Customer Support Specialist</b> · Shopify</div><div class="when">Feb 2018 – Nov 2019</div></div>
+    </div>
 
     <p class="note">Customer success, managed services and product-adjacent operations, held concurrently across a portfolio of E-Commerce SaaS products. The accomplishments below span these roles.</p>
 
     <h3>Customer insight and product</h3>
-    <ul>
+    <ul class="fold">
       <li>Served as the liaison between customer success and product, bringing user pain points and opportunities into roadmap discussions</li>
       <li>Pitched and got new app integrations released for Fomo, Sales Pop and SmartrMail</li>
       <li>Got Fomo's <a href="https://help.usefomo.com/article/150-welcome-your-visitors-with-the-announcement-notification">Announcement notification</a> released: a paid-plan feature that lets merchants point visitors to offers, new products and cross-sells, giving free users a reason to upgrade</li>
@@ -183,7 +193,7 @@
     </ul>
 
     <h3>Account management</h3>
-    <ul>
+    <ul class="fold">
       <li>Managed a book of 25–50 accounts representing $25K in MRR, with scheduled check-ins at each customer's preferred pace: at least quarterly, some monthly</li>
       <li>Ran onboarding and training video calls on Zoom, Google Meet and Microsoft Teams, and always followed up with video examples of solutions or tutorials customers could share with their team</li>
       <li>Built product-specific Fomo notifications for a merchant who wanted to boost sales of their kids' birthday cakes product line, lifting recorded sales of that product by 150%</li>
@@ -191,7 +201,7 @@
     </ul>
 
     <h3>Leadership, coaching and training</h3>
-    <ul>
+    <ul class="fold">
       <li>Coached customer success teams of two to six over 15 years in empathy, active listening and conflict resolution with users</li>
       <li>Built a culture of curiosity: taught the team to reproduce every reported bug or issue themselves before escalating, and to share key lessons with the team and in updated product documentation</li>
       <li>Created issue-logging systems to track how CS time was spent, giving leadership the data to prioritize fixes, staffing and self-service</li>
@@ -201,14 +211,14 @@
     </ul>
 
     <h3>Support platform and operations</h3>
-    <ul>
+    <ul class="fold">
       <li>Led the migration from HelpScout to Intercom across Fomo and Sales Pop, building Python migration toolkits and writing the case for a single multi-brand Intercom workspace</li>
       <li>Designed an Intercom classification system on Conversation Data Attributes (23 primary topics, optional secondary topic, required before close) with a close-trigger workflow syncing topics back to customer profiles, so support themes could be reported by product and customer</li>
       <li>Rewrote help content for Intercom Fin AI, including SmartrMail's cancellation article, to improve AI resolution; tracked CS KPIs such as NRR, GRR, logo churn, time to first value and Fin deflection</li>
     </ul>
 
     <h3>Onboarding and lifecycle</h3>
-    <ul>
+    <ul class="fold">
       <li>Rebuilt Fomo onboarding end to end: in-app Chameleon flow plus onboarding email series, with goals of faster activation, higher feature adoption and longer customer lifetime</li>
       <li>Audited lifecycle email: gated enrolment on verified email, merged duplicate triggers, planned quota-warning series, and retired a legacy snippet series</li>
       <li>Integrated Customer.io with Chameleon via webhooks, diagnosing and fixing malformed JSON and empty-field failures</li>
@@ -216,14 +226,14 @@
     </ul>
 
     <h3>AI processes</h3>
-    <ul>
+    <ul class="fold">
       <li>Optimized help content and workflows for Intercom Fin AI and measured deflection</li>
       <li>Built a Fomo MCP server and wrote the SmartrMail MCP spec and help article so customers can connect AI assistants to their accounts</li>
       <li>Automated recurring work with Claude: scheduled weekly competitor release reports, SQL and report generation, migration scripts, and first drafts of help and lifecycle content</li>
     </ul>
 
     <h3>Data, reporting and tooling</h3>
-    <ul>
+    <ul class="fold">
       <li>Wrote and optimized SQL across multiple PostgreSQL databases, including cutting a Neto paying-store query from a 25-minute timeout to near-instant by restructuring joins</li>
       <li>Built custom-mapped webhook connectors between tools so the most useful customer data flowed where the team needed it</li>
       <li>Built a Fomo plan and integration reporting dashboard in Blazer</li>
@@ -234,9 +244,11 @@
 
   <section>
     <h2>What merchants say</h2>
+    <div class="fold" data-label="more reviews">
     <blockquote>"Within a minute, Janice Dixon had completed it and even emailed me with additional recommendations."<cite>Two Daughters, New Zealand · 9-year customer · 2026</cite></blockquote>
     <blockquote>"We've made a lot of extra revenue from the app. A big thanks to Janice for helping me with a big technical problem."<cite>Birchbury, United States · 2023</cite></blockquote>
     <blockquote>"Janice was super helpful and fixed my issues within minutes."<cite>Belly Bliss, New Zealand · 2025</cite></blockquote>
+    </div>
   </section>
 
   <section>
@@ -249,5 +261,24 @@
   </footer>
 
 </main>
+<script>
+document.querySelectorAll('.fold').forEach(function (box) {
+  var show = parseInt(box.dataset.show || '1', 10);
+  var hidden = box.children.length - show;
+  if (hidden < 1) return;
+  var label = box.dataset.label || 'more';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'more-btn';
+  function render(open) {
+    box.classList.toggle('collapsed', !open);
+    btn.setAttribute('aria-expanded', open);
+    btn.innerHTML = (open ? 'Show less' : 'Show ' + hidden + ' ' + label) + '<span class="arrow">▾</span>';
+  }
+  btn.addEventListener('click', function () { render(box.classList.contains('collapsed')); });
+  box.after(btn);
+  render(false);
+});
+</script>
 </body>
 </html>
