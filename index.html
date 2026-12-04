@@ -38,7 +38,8 @@
     border-radius: 14px;
     padding: 56px 64px;
   }
-  header { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 8px; }
+  header { position: relative; border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 8px; }
+  header .print-btn { position: absolute; top: 0; right: 0; font-size: 13.5px; }
   h1 {
     font-family: "Fraunces", Georgia, serif;
     font-weight: 600;
@@ -74,6 +75,13 @@
   .win span { font-size: 13.5px; color: var(--muted); }
   .job { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--line); }
   .job:last-of-type { border-bottom: 0; }
+  .company { font-size: 16.5px; margin: 4px 0 2px; }
+  .company .when { color: var(--muted); font-size: 14px; }
+  .products { list-style: none; padding: 2px 0 8px 18px; margin: 0; border-bottom: 1px dashed var(--line); }
+  .products li { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 2px 0; font-size: 14.5px; }
+  .products li::before { content: "–"; color: var(--accent); margin-right: 8px; }
+  .products li span:first-child { flex: 1; }
+  .products .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .job b { font-weight: 600; }
   .job .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .note { color: var(--muted); font-style: italic; font-size: 14.5px; margin-top: 14px; }
@@ -89,6 +97,7 @@
   @media (max-width: 720px) {
     .page { margin: 0; border-radius: 0; border: 0; padding: 32px 22px; }
     h1 { font-size: 34px; }
+    header .print-btn { position: static; margin-bottom: 16px; }
     .wins { grid-template-columns: 1fr; }
     .job { flex-direction: column; gap: 0; }
   }
@@ -106,6 +115,7 @@
 <main class="page">
 
   <header>
+    <button class="print-btn" onclick="window.print()">Save / print as PDF</button>
     <h1>Janice Dixon</h1>
     <p class="role">Customer Success Leader · Bridging Customers &amp; Product</p>
     <div class="contact">
@@ -131,23 +141,27 @@
   <section>
     <h2>Core Skills</h2>
     <ul class="skills">
-      <li><b>Customer success and product partnership:</b> voice of the customer, feedback-to-roadmap prioritization, onboarding and activation, churn and cancellation analysis, expansion and reactivation, support taxonomy, managed services</li>
+      <li><b>Customer success and product partnership:</b> voice of the customer, feedback-to-roadmap prioritization, onboarding and activation (live video training on Zoom, Google Meet and Microsoft Teams), churn and cancellation analysis, expansion and reactivation, support taxonomy, managed services</li>
       <li><b>Leadership and people management:</b> coaching and mentoring, team training and onboarding, playbooks and QA, cross-team project leadership, stakeholder communication</li>
+      <li><b>AI workflow automation:</b> Connecting Customer Success software tools with AI to speed up weekly reporting and identify user expansion and churn signals. Using Claude, Intercom (Fin) and Slack in automated reporting, competitor tracking, content and documentation drafts and support workflows. Building MCP servers that connect customers' data to AI assistants.</li>
       <li><b>E-Commerce platforms:</b> Shopify, BigCommerce, WooCommerce, Neto, Ecwid and Square: app ecosystems and billing, webhooks, app embeds, merchant onboarding and troubleshooting</li>
-      <li><b>AI workflow automation:</b> Claude and Intercom Fin; automated reporting, competitor tracking, content drafting and support workflows; MCP servers that connect customers' data to AI assistants</li>
-      <li><b>Platforms:</b> Intercom (Fin AI, Workflows, Data Attributes), Help Scout (admin, migration), Customer.io (campaigns, segments, webhooks, Liquid), Chameleon, HubSpot, Stripe, Shortcut, Notion, Shopify, Zapier, Claude</li>
+      <li><b>Platforms:</b> Intercom (Fin AI, Workflows, Data Attributes), Help Scout (admin, migration), Customer.io (campaigns, segments, webhooks, Liquid), Chameleon, HubSpot (CRM), Stripe, Shortcut, Notion, Shopify, Zapier, Claude</li>
       <li><b>Data and reporting:</b> SQL (PostgreSQL), Blazer, Redash, Retool, PostHog, Mailgun, performance reporting</li>
       <li><b>Product and content:</b> help-center content, product specs and wireframes, tutorial videos, lifecycle email, brand voice</li>
-      <li><b>Technical:</b> Shopify and E-Commerce platform mechanics, webhooks and APIs, Python and Node.js scripting, MCP servers, deliverability (DNS, Mailgun)</li>
+      <li><b>Technical:</b> Shopify and E-Commerce platform mechanics, webhooks and APIs (custom-mapped webhook connectors), Python and Node.js scripting, MCP servers, deliverability (DNS, Mailgun)</li>
     </ul>
   </section>
 
   <section>
     <h2>Experience</h2>
-    <div class="job"><div><b>Senior Customer Success Manager</b> · Relay Commerce</div><div class="when">Jul 2025 – Dec 2026 · Remote</div></div>
-    <div class="job"><div><b>Customer Success Manager</b> · SmartrMail</div><div class="when">Jul 2025 – Dec 2026 · Remote</div></div>
-    <div class="job"><div><b>Customer Success Manager</b> · POP! (Sales Pop)</div><div class="when">Apr 2023 – Dec 2026 · Remote</div></div>
-    <div class="job"><div><b>Customer Success Manager</b> · Fomo</div><div class="when">Mar 2023 – Dec 2026 · Remote</div></div>
+    <div class="company"><b>Relay Commerce</b> <span class="when">· Remote</span></div>
+    <div class="job"><div><b>Senior Customer Success Manager</b> · Messaging BU (SmartrMail, Sales Pop, Fomo)</div><div class="when">Jul 2025 – Dec 2026</div></div>
+    <div class="job" style="border-bottom:0"><div><b>Customer Success Manager</b> · Relay Commerce</div><div class="when"></div></div>
+    <ul class="products">
+      <li><span>SmartrMail</span><span class="when">Jul 2025 – Dec 2026</span></li>
+      <li><span>POP! (Sales Pop)</span><span class="when">Apr 2023 – Dec 2026</span></li>
+      <li><span>Fomo</span><span class="when">Mar 2023 – Dec 2026</span></li>
+    </ul>
     <div class="job"><div><b>Customer Success Specialist</b> · Plug In SEO</div><div class="when">Jun 2022 – Mar 2023</div></div>
     <div class="job"><div><b>Shopify, SEO &amp; Content Consulting</b> · Raft Content Strategy</div><div class="when">Dec 2019 – Jun 2022</div></div>
     <div class="job"><div><b>Customer Support Specialist</b> · Shopify</div><div class="when">Feb 2018 – Nov 2019</div></div>
@@ -170,6 +184,8 @@
 
     <h3>Account management</h3>
     <ul>
+      <li>Managed a book of 25–50 accounts representing $25K in MRR, with scheduled check-ins at each customer's preferred pace: at least quarterly, some monthly</li>
+      <li>Ran onboarding and training video calls on Zoom, Google Meet and Microsoft Teams, and always followed up with video examples of solutions or tutorials customers could share with their team</li>
       <li>Built product-specific Fomo notifications for a merchant who wanted to boost sales of their kids' birthday cakes product line, lifting recorded sales of that product by 150%</li>
       <li>SmartrMail Enhanced Client Management, a managed email marketing service for E-Commerce merchants ($10K–$50K/month revenue tier, priced at 2% of attributed revenue), including automated, branded monthly performance reports and improvement tasks built in Node.js</li>
     </ul>
@@ -209,6 +225,7 @@
     <h3>Data, reporting and tooling</h3>
     <ul>
       <li>Wrote and optimized SQL across multiple PostgreSQL databases, including cutting a Neto paying-store query from a 25-minute timeout to near-instant by restructuring joins</li>
+      <li>Built custom-mapped webhook connectors between tools so the most useful customer data flowed where the team needed it</li>
       <li>Built a Fomo plan and integration reporting dashboard in Blazer</li>
       <li>Built a workflow-builder app deployed in the company's internal app launcher</li>
       <li>Resolved DNS and email deliverability issues (Mailgun, Microsoft/Outlook spam placement) for SmartrMail and Fomo</li>
@@ -229,7 +246,6 @@
 
   <footer>
     <span>janicedixon.ca</span>
-    <button class="print-btn" onclick="window.print()">Print / save as PDF</button>
   </footer>
 
 </main>
